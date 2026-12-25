@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <style>
     @font-face{font-family:Figtree;src:url('figtree.ttf') format('truetype');font-weight:300 900;font-display:swap}
-    :root{color-scheme:dark;--font:Figtree,system-ui,sans-serif;
+    :root{color-scheme:dark;--font:Figtree,system-ui,sans-serif;--size:180px;
       --bg:#141a22;--card:#1d2530;--ink:#e8edf3;--dim:#9facbd;--line:#36414f;--acc:#7cc0ea;--bad:#ff8d85;--ok:#72d3a0;
       --mw:#f6efcf;--mu:#9fcbe8;--mb:#a9a1a0;--mr:#f0a48a;--mg:#9bcfa9;--mc:#d5d1cd}
 
@@ -67,7 +67,9 @@
     .sort{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 
     #grid,.deckgrid{display:grid;gap:18px;margin:16px 0 28px}
-    #grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+    #grid{grid-template-columns:repeat(auto-fill,minmax(min(var(--size),100%),1fr))}
+    .size{display:flex;align-items:center;gap:10px}
+    #size{width:140px;padding:0;border:0;background:none;accent-color:var(--acc);cursor:pointer}
     .deckgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
     #grid a{color:var(--ink);text-align:center;text-decoration:none}
     #grid img,.deckgrid img,.ban img{width:100%;aspect-ratio:488/680;background:var(--line);border-radius:4.5%;display:block}
@@ -103,7 +105,7 @@
     @media(max-width:560px){
       nav{gap:4px}
       nav button{padding:8px;font-size:.9rem}
-      #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+      #grid{gap:14px}
       .ban{gap:14px}
       .ban a{flex-basis:120px}
     }
@@ -166,6 +168,7 @@
 
     <div class="results">
       <p id="status" role="status">Loading cards…</p>
+      <label class="size">Card size <input type="range" id="size" min="100" max="340" step="10"></label>
       <div class="sort">
         <span>Sort by</span>
         <select id="sort" aria-label="Sort by">
@@ -533,6 +536,20 @@
   Object.keys(MENUS).forEach(id => $(id).onchange = () => search());
   $('more').onclick = () => search(true);
 
+  // ----- Card size slider -----
+  let savedSize = null;
+  try { savedSize = localStorage.getItem('cardSize'); } catch {} // storage can be blocked
+  $('size').value = savedSize || (matchMedia('(max-width:560px)').matches ? 130 : 180);
+
+  function applySize(){
+    $('grid').style.setProperty('--size', $('size').value + 'px');
+  }
+  $('size').oninput = () => {
+    applySize();
+    try { localStorage.setItem('cardSize', $('size').value); } catch {}
+  };
+  applySize();
+  
   // ----- Reading decklists -----
   const heading = words => new RegExp(`^(?://\\s*|#\\s*)?(?:${words})[:\\s]*(?:[(\\[]\\d+[)\\]])?[:\\s]*$`, 'i');
   const SIDE_HEADING = heading('sideboard|side');
