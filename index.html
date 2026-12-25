@@ -55,6 +55,8 @@ textarea{width:100%;min-height:240px}
 #grid a{color:var(--ink);text-align:center;text-decoration:none}
 #grid img,.deckgrid img,.ban img{width:100%;aspect-ratio:488/680;background:var(--line);border-radius:4.5%;display:block}
 .tile{text-align:center}
+.illegal a{display:block;position:relative}
+.illegal a::after{content:"";position:absolute;inset:0;background:#d32f2f;opacity:.4;border-radius:4.5%;pointer-events:none}
 
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:12px 0 24px}
 .chart{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
@@ -65,6 +67,7 @@ textarea{width:100%;min-height:240px}
 .ban{display:flex;gap:16px;margin:16px 0}
 .ban a{flex:0 0 130px}
 #rules li,#result li{margin:6px 0}
+#experience p{margin:0 0 12px;max-width:65ch}
 .bad{color:var(--bad)}.ok{color:var(--ok)}
 footer{font-size:.8rem;color:var(--dim)}
 @media(max-width:480px){nav{gap:4px}nav button{padding:8px;font-size:.9rem}}
@@ -165,6 +168,8 @@ footer{font-size:.8rem;color:var(--dim)}
     <h2>How Stauper works</h2>
     <p id="intro"></p>
     <ul id="rulelist"></ul>
+    <h2>The intended experience</h2>
+    <div id="experience"></div>
     <h2>Legal sets</h2>
     <ul id="setlist"></ul>
   </section>
@@ -185,7 +190,7 @@ footer{font-size:.8rem;color:var(--dim)}
 // Add one line per change. To unban a card, add a new line with action: 'unbanned'.
 // Keep the old lines: they build the change log.
 const BAN_HISTORY = [
-  // {date: '2026-12-25', card: 'Exact Card Name', action: 'banned', reason: 'Why it was banned.'},
+  {date: '2026-12-25', card: 'Hare Apparent', action: 'banned', reason: 'It fills the board too quickly and consistently for a format with very few / no sweepers.'},
 ];
 
 const FORMAT = {main: 60, side: 15, copies: 4};
@@ -202,6 +207,14 @@ const RULE_LIST = [
   'Cards banned in Standard or on our ban list can’t be played.',
   'Sets leave Stauper when they rotate out of paper Standard.',
   'Otherwise, normal Magic rules apply.',
+];
+
+// One line per paragraph
+const EXPERIENCE = [
+  'Stauper was born from a desire to play low power magic. With the power creep creeping ever forward with each set, we desired a simpler kind of magic.',
+  'Because all cards are recent commons Decks are extremely cheap!',
+  'The card pool changes as sets come and go, so there’s always something new to try. We ban cards that make games less fun or push too many other decks out.',
+  'We hope that this format can help some of the overlooked and unloved commons in collections around the world to find a new home :)'
 ];
 
 const POOL = 'f:standard game:paper';
@@ -277,13 +290,26 @@ function showSets(){
   fillSetMenu();
 }
 
+async function getJson(url){
+  const r = await fetch(url, {signal: AbortSignal.timeout(8000)});
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+
 async function loadSets(){
   try {
-    const r = await fetch('https://whatsinstandard.com/api/v6/standard.json', {signal: AbortSignal.timeout(8000)});
+    const [standard, scryfall] = await Promise.all([
+      getJson('https://whatsinstandard.com/api/v6/standard.json'),
+      getJson(API + 'sets'),
+    ]);
+    // Only sets that exist in paper. Digital-only sets are left out.
+    const paper = new Map(scryfall.data.filter(s => !s.digital).map(s => [s.code, s.name]));
     const now = Date.now();
-    const live = (await r.json()).sets
-      .filter(s => s.code && Date.parse(s.enterDate?.exact) <= now && !(Date.parse(s.exitDate?.exact) <= now))
-      .map(s => ({code: s.code.toLowerCase(), name: s.name || s.code, exit: Date.parse(s.exitDate?.exact) || null}));
+    const live = standard.sets
+            .filter(s => s.code && Date.parse(s.enterDate?.exact) <= now && !(Date.parse(s.exitDate?.exact) <= now))
+            .map(s => ({code: s.code.toLowerCase(), exit: Date.parse(s.exitDate?.exact) || null}))
+            .filter(s => paper.has(s.code))
+            .map(s => ({...s, name: paper.get(s.code)}));
     if (!live.length) throw new Error('empty');
     sets = live;
   } catch {
@@ -425,7 +451,6 @@ async function search(more = false){
     if (!res || !wanted()) return;
     for (const c of res.data){
       const a = cardLink(c);
-      if (c.prices?.eur) a.append(el('div', {textContent: '€' + c.prices.eur}));
       if (bans.has(key(c.name))) a.append(el('strong', {className: 'bad', textContent: 'Banned'}));
       $('grid').append(a);
     }
@@ -541,7 +566,7 @@ function cardGroup(title, rows, part){
   const sorted = [...rows].sort((a, b) => (a.card.cmc || 0) - (b.card.cmc || 0) || a.card.name.localeCompare(b.card.name));
   return [
     el('h3', {textContent: `${title} (${total})`}),
-    el('div', {className: 'deckgrid'}, ...sorted.map(r => el('div', {className: 'tile'},
+    el('div', {className: 'deckgrid'}, ...sorted.map(r => el('div', {className: r.legal ? 'tile' : 'tile illegal'},
       cardLink(r.card),
       el('div', {className: r.legal ? '' : 'bad', textContent: `${r[part]}×${r.legal ? '' : ' not legal'}`}))))
   ];
@@ -716,6 +741,7 @@ window.addEventListener('hashchange', openLink);
 // ----- Rules and ban list pages -----
 $('intro').textContent = INTRO;
 $('rulelist').append(...RULE_LIST.map(t => el('li', {textContent: t})));
+$('experience').append(...EXPERIENCE.map(t => el('p', {textContent: t})));
 
 function renderBans(found){
   $('banlist').replaceChildren(...[...bans].map(([k, b]) => {
