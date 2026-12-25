@@ -1,120 +1,120 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stauper: Standard commons</title>
-<meta name="description" content="Search legal cards, check your deck and see the ban list for Stauper, a commons-only Standard format for Magic: The Gathering.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Stauper: Standard commons">
-<meta property="og:description" content="Search legal cards, check your deck and see the ban list for Stauper, a commons-only Standard format for Magic: The Gathering.">
-<!-- Once the site is online, put your address in these three lines and move them out of this comment:
-<meta property="og:url" content="https://USERNAME.github.io/REPO/">
-<meta property="og:image" content="https://USERNAME.github.io/REPO/preview.png">
-<meta name="twitter:card" content="summary_large_image">
--->
-<style>
-  @font-face{font-family:Figtree;src:url('figtree.ttf') format('truetype');font-weight:300 900;font-display:swap}
-  :root{color-scheme:dark;--font:Figtree,system-ui,sans-serif;
-    --bg:#141a22;--card:#1d2530;--ink:#e8edf3;--dim:#9facbd;--line:#36414f;--acc:#7cc0ea;--bad:#ff8d85;--ok:#72d3a0;
-    --mw:#f6efcf;--mu:#9fcbe8;--mb:#a9a1a0;--mr:#f0a48a;--mg:#9bcfa9;--mc:#d5d1cd}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stauper: Standard commons</title>
+  <meta name="description" content="Search legal cards, check your deck and see the ban list for Stauper, a commons-only Standard format for Magic: The Gathering.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stauper: Standard commons">
+  <meta property="og:description" content="Search legal cards, check your deck and see the ban list for Stauper, a commons-only Standard format for Magic: The Gathering.">
+  <meta property="og:url" content="https://nikokerner.github.io/Stauper/">
+  <!-- Once the site is online, put your address in these three lines and move them out of this comment:
+  <meta property="og:image" content="https://USERNAME.github.io/REPO/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  -->
+  <style>
+    @font-face{font-family:Figtree;src:url('figtree.ttf') format('truetype');font-weight:300 900;font-display:swap}
+    :root{color-scheme:dark;--font:Figtree,system-ui,sans-serif;
+      --bg:#141a22;--card:#1d2530;--ink:#e8edf3;--dim:#9facbd;--line:#36414f;--acc:#7cc0ea;--bad:#ff8d85;--ok:#72d3a0;
+      --mw:#f6efcf;--mu:#9fcbe8;--mb:#a9a1a0;--mr:#f0a48a;--mg:#9bcfa9;--mc:#d5d1cd}
 
-  /* The five-color line under the tabs. Picking colors in the search dims the others. */
-  body{--lw:var(--mw);--lu:var(--mu);--lb:var(--mb);--lr:var(--mr);--lg:var(--mg)}
-  body:has(#search:not([hidden]) #colors [aria-pressed=true]){--lw:var(--line);--lu:var(--line);--lb:var(--line);--lr:var(--line);--lg:var(--line)}
-  body:has(#search:not([hidden]) #colors [data-c=w][aria-pressed=true]){--lw:var(--mw)}
-  body:has(#search:not([hidden]) #colors [data-c=u][aria-pressed=true]){--lu:var(--mu)}
-  body:has(#search:not([hidden]) #colors [data-c=b][aria-pressed=true]){--lb:var(--mb)}
-  body:has(#search:not([hidden]) #colors [data-c=r][aria-pressed=true]){--lr:var(--mr)}
-  body:has(#search:not([hidden]) #colors [data-c=g][aria-pressed=true]){--lg:var(--mg)}
+    /* The five-color line under the tabs. Picking colors in the search dims the others. */
+    body{--lw:var(--mw);--lu:var(--mu);--lb:var(--mb);--lr:var(--mr);--lg:var(--mg)}
+    body:has(#search:not([hidden]) #colors [aria-pressed=true]){--lw:var(--line);--lu:var(--line);--lb:var(--line);--lr:var(--line);--lg:var(--line)}
+    body:has(#search:not([hidden]) #colors [data-c=w][aria-pressed=true]){--lw:var(--mw)}
+    body:has(#search:not([hidden]) #colors [data-c=u][aria-pressed=true]){--lu:var(--mu)}
+    body:has(#search:not([hidden]) #colors [data-c=b][aria-pressed=true]){--lb:var(--mb)}
+    body:has(#search:not([hidden]) #colors [data-c=r][aria-pressed=true]){--lr:var(--mr)}
+    body:has(#search:not([hidden]) #colors [data-c=g][aria-pressed=true]){--lg:var(--mg)}
 
-  *{box-sizing:border-box}
-  [hidden]{display:none!important}
-  body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--font)}
-  main,header,footer{max-width:1040px;margin:auto;padding:16px}
-  h1{font-size:clamp(3.2rem,10vw,5rem);font-weight:800;line-height:1;letter-spacing:-.03em;margin:20px 0 8px}
-  h2{font-size:1.6rem;font-weight:700;line-height:1.2;margin:36px 0 10px}
-  section>h2:first-child{margin-top:12px}
-  h3{font-size:1.1rem;font-weight:700;margin:0}
-  p{margin:4px 0;color:var(--dim)}
-  header>p{font-size:1.15rem}
-  #warn{color:var(--bad);font-size:1rem}
-  a{color:var(--acc);text-underline-offset:3px}
-  button,input,textarea,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 13px}
-  button{cursor:pointer;font-weight:600}
-  input:hover,select:hover,textarea:hover,button:hover{border-color:var(--dim)}
-  :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--font)}
+    main,header,footer{max-width:1040px;margin:auto;padding:16px}
+    h1{font-size:clamp(3.2rem,10vw,5rem);font-weight:800;line-height:1;letter-spacing:-.03em;margin:20px 0 8px}
+    h2{font-size:1.6rem;font-weight:700;line-height:1.2;margin:36px 0 10px}
+    section>h2:first-child{margin-top:12px}
+    h3{font-size:1.1rem;font-weight:700;margin:0}
+    p{margin:4px 0;color:var(--dim)}
+    header>p{font-size:1.15rem}
+    #warn{color:var(--bad);font-size:1rem}
+    a{color:var(--acc);text-underline-offset:3px}
+    button,input,textarea,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 13px}
+    button{cursor:pointer;font-weight:600}
+    input:hover,select:hover,textarea:hover,button:hover{border-color:var(--dim)}
+    :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
-  nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-bottom:5px;
-    background:linear-gradient(90deg,var(--lw) 20%,var(--lu) 0 40%,var(--lb) 0 60%,var(--lr) 0 80%,var(--lg) 0) bottom/100% 5px no-repeat}
-  nav button{border-radius:8px 8px 0 0;border-bottom:0}
-  nav button[aria-current=true],.main{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+    nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-bottom:5px;
+      background:linear-gradient(90deg,var(--lw) 20%,var(--lu) 0 40%,var(--lb) 0 60%,var(--lr) 0 80%,var(--lg) 0) bottom/100% 5px no-repeat}
+    nav button{border-radius:8px 8px 0 0;border-bottom:0}
+    nav button[aria-current=true],.main{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 
-  .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-  #q{flex:1;min-width:200px}
-  textarea{width:100%;min-height:240px}
-  .filters{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
-  .filters select{max-width:100%;background:var(--bg)}
-  #colors{display:flex;gap:10px;align-items:center}
-  #colors button{width:42px;height:42px;padding:0;border:0;border-radius:50%;font-weight:700;color:#17212e}
-  #colors [data-c=w]{background:var(--mw)}
-  #colors [data-c=u]{background:var(--mu)}
-  #colors [data-c=b]{background:var(--mb)}
-  #colors [data-c=r]{background:var(--mr)}
-  #colors [data-c=g]{background:var(--mg)}
-  #colors [data-c=c]{background:var(--mc)}
-  #colors [aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 5px var(--acc)}
-  .range{display:flex;gap:8px;align-items:center}
-  .results{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:20px 0 8px}
-  .sort{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+    .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+    #q{flex:1;min-width:200px}
+    textarea{width:100%;min-height:240px}
+    .filters{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+    .filters select{max-width:100%;background:var(--bg)}
+    #colors{display:flex;gap:10px;align-items:center}
+    #colors button{width:42px;height:42px;padding:0;border:0;border-radius:50%;font-weight:700;color:#17212e}
+    #colors [data-c=w]{background:var(--mw)}
+    #colors [data-c=u]{background:var(--mu)}
+    #colors [data-c=b]{background:var(--mb)}
+    #colors [data-c=r]{background:var(--mr)}
+    #colors [data-c=g]{background:var(--mg)}
+    #colors [data-c=c]{background:var(--mc)}
+    #colors [aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 5px var(--acc)}
+    .range{display:flex;gap:8px;align-items:center}
+    .results{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:20px 0 8px}
+    .sort{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 
-  #grid,.deckgrid{display:grid;gap:18px;margin:16px 0 28px}
-  #grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
-  .deckgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
-  #grid a{color:var(--ink);text-align:center;text-decoration:none}
-  #grid img,.deckgrid img,.ban img{width:100%;aspect-ratio:488/680;background:var(--line);border-radius:4.5%;display:block}
-  #grid a:hover img,.deckgrid a:hover img,.ban a:hover img{outline:3px solid var(--acc);outline-offset:3px}
-  #grid strong{display:block;margin-top:9px}
-  .tile{text-align:center}
-  .tile>div{margin-top:8px}
-  /* A frame around the card, so Scryfall's image is never tinted or covered */
-  #grid a:has(.bad) img,.deckgrid .illegal a img{outline:4px solid var(--bad);outline-offset:3px}
+    #grid,.deckgrid{display:grid;gap:18px;margin:16px 0 28px}
+    #grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+    .deckgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+    #grid a{color:var(--ink);text-align:center;text-decoration:none}
+    #grid img,.deckgrid img,.ban img{width:100%;aspect-ratio:488/680;background:var(--line);border-radius:4.5%;display:block}
+    #grid a:hover img,.deckgrid a:hover img,.ban a:hover img{outline:3px solid var(--acc);outline-offset:3px}
+    #grid strong{display:block;margin-top:9px}
+    .tile{text-align:center}
+    .tile>div{margin-top:8px}
+    /* A frame around the card, so Scryfall's image is never tinted or covered */
+    #grid a:has(.bad) img,.deckgrid .illegal a img{outline:4px solid var(--bad);outline-offset:3px}
 
-  .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:12px 0 28px}
-  .chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
-  .barrow{display:grid;grid-template-columns:84px 1fr 28px;gap:8px;align-items:center;margin:5px 0}
-  .barrow span:last-child{text-align:right}
-  .bar{display:block;height:18px;background:var(--acc);border-radius:3px}
+    .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:12px 0 28px}
+    .chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+    .barrow{display:grid;grid-template-columns:84px 1fr 28px;gap:8px;align-items:center;margin:5px 0}
+    .barrow span:last-child{text-align:right}
+    .bar{display:block;height:18px;background:var(--acc);border-radius:3px}
 
-  .ban{display:flex;gap:20px;margin:20px 0}
-  .ban a{flex:0 0 170px}
-  .ban h3{font-size:1.3rem}
-  .ban p{max-width:55ch}
-  .join{display:inline-block;margin:12px 0;padding:13px 22px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:700;text-decoration:none}
-  #rulelist{max-width:70ch}
-  #rules li,#result li{margin:7px 0}
-  #setlist{columns:3 230px;column-gap:32px}
-  #setlist li{margin:0 0 7px;break-inside:avoid}
-  #setlist span{display:block;font-size:.9rem;font-weight:400;color:var(--dim)}
-  #setlist .leaving{font-weight:700}
-  #setlist .leaving span,#setlist .leaving::marker{color:#f2c46d}
-  #experience p{margin:0 0 12px;max-width:65ch}
-  .bad{color:var(--bad)}.ok{color:var(--ok)}
-  footer{font-size:.85rem;color:var(--dim);padding-block:24px}
+    .ban{display:flex;gap:20px;margin:20px 0}
+    .ban a{flex:0 0 170px}
+    .ban h3{font-size:1.3rem}
+    .ban p{max-width:55ch}
+    .join{display:inline-block;margin:12px 0;padding:13px 22px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:700;text-decoration:none}
+    #rulelist{max-width:70ch}
+    #rules li,#result li{margin:7px 0}
+    #setlist{columns:3 230px;column-gap:32px}
+    #setlist li{margin:0 0 7px;break-inside:avoid}
+    #setlist span{display:block;font-size:.9rem;font-weight:400;color:var(--dim)}
+    #setlist .leaving{font-weight:700}
+    #setlist .leaving span,#setlist .leaving::marker{color:#f2c46d}
+    #experience p{margin:0 0 12px;max-width:65ch}
+    .bad{color:var(--bad)}.ok{color:var(--ok)}
+    footer{font-size:.85rem;color:var(--dim);padding-block:24px}
 
-  @media(max-width:560px){
-    nav{gap:4px}
-    nav button{padding:8px;font-size:.9rem}
-    #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .ban{gap:14px}
-    .ban a{flex-basis:120px}
-  }
-</style>
+    @media(max-width:560px){
+      nav{gap:4px}
+      nav button{padding:8px;font-size:.9rem}
+      #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+      .ban{gap:14px}
+      .ban a{flex-basis:120px}
+    }
+  </style>
 </head>
 <body>
 <header>
   <h1>Stauper</h1>
-  <p>Standard-legal commons, with our own <a href="#bans" id="banlink">ban list</a>.</p>
+  <p>Standard-legal commons, with our own <a href="#bans">ban list</a>.</p>
   <p id="warn" class="bad"></p>
   <label id="staywrap" hidden><input type="checkbox" id="stay" checked> <span id="staytext"></span></label>
   <nav aria-label="Sections">
@@ -232,617 +232,619 @@
     </ul>
     <a class="join" href="https://discord.gg/T2nzSmSrS4" target="_blank" rel="noopener">Join our Discord</a>
   </section>
-  
 </main>
 <footer>Stauper is unofficial Fan Content permitted under the <a href="https://company.wizards.com/fancontentpolicy">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. Card data and images from Scryfall.</footer>
 
 <script>
-// ===== EDIT YOUR FORMAT HERE =====
+  // ===== EDIT YOUR FORMAT HERE =====
 
-// Add one line per change. To unban a card, add a new line with action: 'unbanned'.
-// Keep the old lines: they build the change log.
-const BAN_HISTORY = [
-  {date: '2026-12-25', card: 'Hare Apparent', action: 'banned', reason: 'It fills the board too quickly and consistently for a format with very few / no sweepers.'},
-];
+  // Add one line per change. To unban a card, add a new line with action: 'unbanned'.
+  // Keep the old lines: they build the change log.
+  const BAN_HISTORY = [
+    {date: '2026-12-25', card: 'Hare Apparent', action: 'banned', reason: 'It fills the board too quickly and consistently for a format with very few / no sweepers.'},
+  ];
 
-const FORMAT = {main: 60, side: 15, copies: 4};
+  const FORMAT = {main: 60, side: 15, copies: 4};
 
-const INTRO = 'Commons-only Standard isn’t a new idea: MTG Arena runs it as “Standard Pauper” for a few days once or twice a year. Stauper is our own take on it for paper Magic, with its own ban list, and you can play it whenever you like.';
+  const INTRO = 'Commons-only Standard isn’t a new idea: MTG Arena runs it as “Standard Pauper” for a few days once or twice a year. Stauper is our own take on it for paper Magic, with its own ban list, and you can play it whenever you like.';
 
-const RULE_LIST = [
-  `Your main deck needs at least ${FORMAT.main} cards.`,
-  `Your sideboard can have up to ${FORMAT.side} cards.`,
-  `You can play up to ${FORMAT.copies} copies of a card across your main deck and sideboard. Basic lands have no limit.`,
-  'Every card must be printed at common in a set that is currently legal in Standard.',
-  'An older common printing doesn’t count if the card is only uncommon or higher in current sets.',
-  'You can use any printing of a legal card.',
-  'Cards banned in Standard or on our ban list can’t be played.',
-  'Sets leave Stauper when they rotate out of paper Standard.',
-  'Otherwise, normal Magic rules apply.',
-];
+  const RULE_LIST = [
+    `Your main deck needs at least ${FORMAT.main} cards.`,
+    `Your sideboard can have up to ${FORMAT.side} cards.`,
+    `You can play up to ${FORMAT.copies} copies of a card across your main deck and sideboard. Basic lands and cards that say you can play any number have no limit.`,
+    'Every card must be printed at common in a set that is currently legal in Standard.',
+    'An older common printing doesn’t count if the card is only uncommon or higher in current sets.',
+    'You can use any printing of a legal card.',
+    'Cards banned in Standard or on our ban list can’t be played.',
+    'Sets leave Stauper when they rotate out of paper Standard.',
+    'Otherwise, normal Magic rules apply.',
+  ];
 
-// One line per paragraph
-const EXPERIENCE = [
-  'Stauper was born from a desire to play low power magic. With the power creep creeping ever forward with each set, we desired a simpler kind of magic.',
-  'Because all cards are recent commons Decks are extremely cheap!',
-  'The card pool changes as sets come and go, so there’s always something new to try. We ban cards that make games less fun or push too many other decks out.',
-  'We hope that this format can help some of the overlooked and unloved commons in collections around the world to find a new home :)'
-];
+  // One line per paragraph
+  const EXPERIENCE = [
+    'Stauper was born from a desire to play low-power Magic. With power creep marching on in every set, we wanted a simpler kind of Magic.',
+    'Because all cards are recent commons, decks are extremely cheap!',
+    'The card pool changes as sets come and go, so there’s always something new to try. We ban cards that make games less fun or push too many other decks out.',
+    'We hope that this format can help some of the overlooked and unloved commons in collections around the world to find a new home :)',
+  ];
 
-const POOL = 'f:standard game:paper';
-const RARITY = 'r:common';
-// Days before a rotation when the "Exclude sets" toggle appears, and when it starts switched on
-const ROTATION_TOGGLE = {show: 90, on: 45};
+  const POOL = 'f:standard game:paper';
+  const RARITY = 'r:common';
+  // Days before a rotation when the "Exclude sets" toggle appears, and when it starts switched on
+  const ROTATION_TOGGLE = {show: 90, on: 45};
 
-// The set list comes from whatsinstandard.com. This backup is only used if that fails.
-// Each line: set codes, date they enter (or null), date they leave (or null).
-const BACKUP_SETS = [
-  ['woe lci mkm otj big blb dsk', null, '2027-01-29'],
-  ['fdn dft tdm fin eoe spm tla ecl tmt sos msh hob fra trk', null, null],
-  ['nau', '2027-01-29', null],
-];
+  // The set list comes from whatsinstandard.com. This backup is only used if that fails.
+  // Each line: set codes, date they enter (or null), date they leave (or null).
+  const BACKUP_SETS = [
+    ['woe lci mkm otj big blb dsk', null, '2027-01-29'],
+    ['fdn dft tdm fin eoe spm tla ecl tmt sos msh hob fra trk', null, null],
+    ['nau', '2027-01-29', null],
+  ];
 
-// =================================
+  // =================================
 
-const $ = id => document.getElementById(id);
-const API = 'https://api.scryfall.com/';
-const GAP = 550; // Scryfall allows two searches per second
-const wait = ms => new Promise(r => setTimeout(r, ms));
-const day = d => Date.parse(d + 'T00:00:00');
-const fmt = ms => new Date(ms).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+  const $ = id => document.getElementById(id);
+  const API = 'https://api.scryfall.com/';
+  const GAP = 550; // Scryfall allows two searches per second
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const day = d => Date.parse(d + 'T00:00:00');
+  const fmt = ms => new Date(ms).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
 
-// Turns a card name into a form we can compare: front face, lower case, no accents.
-const key = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-  .replace(/[‘’]/g, "'").split(/ \/\/\/? /)[0].trim();
+  // Turns a card name into a form we can compare: front face, lower case, no accents.
+  const key = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[‘’]/g, "'").split(/ \/\/\/? /)[0].trim();
 
-const BASICS = new Set(['plains', 'island', 'swamp', 'mountain', 'forest']);
+  const BASICS = new Set(['plains', 'island', 'swamp', 'mountain', 'forest']);
 
-function el(tag, props = {}, ...children){
-  const node = Object.assign(document.createElement(tag), props);
-  node.append(...children);
-  return node;
-}
-
-// ----- Ban list data -----
-const banHistory = [...BAN_HISTORY].sort((a, b) => a.date.localeCompare(b.date));
-const bans = new Map();
-for (const h of banHistory){
-  if (h.action === 'unbanned') bans.delete(key(h.card));
-  else bans.set(key(h.card), h);
-}
-
-// ----- Sets and rotation -----
-let sets = BACKUP_SETS.flatMap(([codes, enter, exit]) => codes.split(' ').map(code => ({
-  code, name: code.toUpperCase(), enter: enter && day(enter), exit: exit && day(exit)
-}))).filter(s => !(s.enter && s.enter > Date.now()) && !(s.exit && s.exit <= Date.now()));
-let nextExit = null;
-
-const activeSets = skipRotating => sets.filter(s => !(skipRotating && s.exit && s.exit === nextExit));
-const setQuery = skipRotating => `(${activeSets(skipRotating).map(s => 'e:' + s.code).join(' or ')})`;
-const rules = () => `${POOL} ${RARITY} ${setQuery($('stay').checked)}`;
-
-// Picks an option, or the first one if that option no longer exists.
-function setSelect(id, value){
-  $(id).value = value;
-  if ($(id).selectedIndex < 0) $(id).selectedIndex = 0;
-}
-
-function fillSetMenu(){
-  const chosen = $('set').value;
-  $('set').replaceChildren(new Option('Any set', ''),
-    ...activeSets($('stay').checked).reverse().map(s => new Option(s.name, s.code)));
-  setSelect('set', chosen);
-}
-
-function showSets(){
-  const dates = sets.map(s => s.exit).filter(Boolean);
-  nextExit = dates.length ? Math.min(...dates) : null;
-  const daysLeft = nextExit ? (nextExit - Date.now()) / (24 * 60 * 60 * 1000) : Infinity;
-  $('staywrap').hidden = daysLeft > ROTATION_TOGGLE.show;
-  $('stay').checked = daysLeft <= ROTATION_TOGGLE.on;
-  if (nextExit) $('staytext').textContent = 'Exclude sets rotating out on ' + fmt(nextExit);
-  const leavingSoon = s => daysLeft <= ROTATION_TOGGLE.show && s.exit === nextExit;
-  $('setlist').replaceChildren(...sets.map(s =>
-    el('li', {className: leavingSoon(s) ? 'leaving' : ''}, s.name,
-      ...(s.exit ? [el('span', {textContent: 'Leaves ' + fmt(s.exit)})] : []))));
-  fillSetMenu();
-}
-
-async function getJson(url){
-  const r = await fetch(url, {signal: AbortSignal.timeout(8000)});
-  if (!r.ok) throw new Error(r.status);
-  return r.json();
-}
-
-async function loadSets(){
-  try {
-    const [standard, scryfall] = await Promise.all([
-      getJson('https://whatsinstandard.com/api/v6/standard.json'),
-      getJson(API + 'sets'),
-    ]);
-    // Only sets that exist in paper. Digital-only sets are left out.
-    const paper = new Map(scryfall.data.filter(s => !s.digital).map(s => [s.code, s.name]));
-    const now = Date.now();
-    const live = standard.sets
-            .filter(s => s.code && Date.parse(s.enterDate?.exact) <= now && !(Date.parse(s.exitDate?.exact) <= now))
-            .map(s => ({code: s.code.toLowerCase(), exit: Date.parse(s.exitDate?.exact) || null}))
-            .filter(s => paper.has(s.code))
-            .map(s => ({...s, name: paper.get(s.code)}));
-    if (!live.length) throw new Error('empty');
-    sets = live;
-  } catch {
-    $('warn').textContent = 'Couldn’t update the set list, so a saved copy is in use. New sets may be missing.';
+  function el(tag, props = {}, ...children){
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
   }
-  showSets();
-}
 
-// ----- Scryfall requests, sent one at a time -----
-let queue = Promise.resolve();
-
-// Returns null if the request is no longer wanted by the time its turn comes.
-function get(url, wanted = () => true){
-  const job = queue.then(() => wanted() ? request(url) : null);
-  queue = job.then(r => r && wait(GAP), () => wait(GAP));
-  return job;
-}
-
-async function request(url){
-  let r;
-  try { r = await fetch(url); }
-  catch { throw new Error('Couldn’t reach Scryfall. Check your connection and try again.'); }
-  if (r.status === 429) throw new Error('Scryfall is getting too many requests. Wait a minute, then try again.');
-  const body = await r.json().catch(() => ({}));
-  if (r.status === 404) return {data: [], total_cards: 0, warnings: body.warnings};
-  if (!r.ok) throw new Error(body.details || `Scryfall had a problem (error ${r.status}). Try again in a minute.`);
-  return body;
-}
-
-const searchUrl = (q, params = {}) => API + 'cards/search?' + new URLSearchParams({q, ...params});
-
-// Every name a card can be listed under, including each face.
-const keysOf = c => new Set([c.name, c.flavor_name, c.printed_name, ...(c.card_faces || []).map(f => f.name)]
-  .filter(Boolean).map(key));
-
-// Looks up many exact names. Returns a Map from name key to matching cards.
-async function lookup(names, extra = '', params = {}, wanted){
-  const groups = [];
-  let length = Infinity;
-  for (const name of names){
-    const term = `!"${name.replace(/"/g, '').replace(' /// ', ' // ')}"`;
-    if (length + term.length > 700){ groups.push([]); length = 0; }
-    groups.at(-1).push(term);
-    length += term.length + 4;
+  // ----- Ban list data -----
+  const banHistory = [...BAN_HISTORY].sort((a, b) => a.date.localeCompare(b.date));
+  const bans = new Map();
+  for (const h of banHistory){
+    if (h.action === 'unbanned') bans.delete(key(h.card));
+    else bans.set(key(h.card), h);
   }
-  const found = new Map();
-  for (const group of groups){
-    const res = await get(searchUrl(`(${group.join(' or ')}) ${extra}`, params), wanted);
-    if (!res) throw new Error('stale');
-    for (const c of res.data){
-      for (const k of keysOf(c)){
-        if (found.has(k)) found.get(k).push(c);
-        else found.set(k, [c]);
+
+  // ----- Sets and rotation -----
+  let sets = BACKUP_SETS.flatMap(([codes, enter, exit]) => codes.split(' ').map(code => ({
+    code, name: code.toUpperCase(), enter: enter && day(enter), exit: exit && day(exit)
+  }))).filter(s => !(s.enter && s.enter > Date.now()) && !(s.exit && s.exit <= Date.now()));
+  let nextExit = null;
+
+  const activeSets = skipRotating => sets.filter(s => !(skipRotating && s.exit && s.exit === nextExit));
+  const setQuery = skipRotating => `(${activeSets(skipRotating).map(s => 'e:' + s.code).join(' or ')})`;
+  const rules = () => `${POOL} ${RARITY} ${setQuery($('stay').checked)}`;
+
+  // Picks an option, or the first one if that option no longer exists.
+  function setSelect(id, value){
+    $(id).value = value;
+    if ($(id).selectedIndex < 0) $(id).selectedIndex = 0;
+  }
+
+  function fillSetMenu(){
+    const chosen = $('set').value;
+    $('set').replaceChildren(new Option('Any set', ''),
+            ...activeSets($('stay').checked).reverse().map(s => new Option(s.name, s.code)));
+    setSelect('set', chosen);
+  }
+
+  function showSets(){
+    const dates = sets.map(s => s.exit).filter(Boolean);
+    nextExit = dates.length ? Math.min(...dates) : null;
+    const daysLeft = nextExit ? (nextExit - Date.now()) / (24 * 60 * 60 * 1000) : Infinity;
+    $('staywrap').hidden = daysLeft > ROTATION_TOGGLE.show;
+    $('stay').checked = daysLeft <= ROTATION_TOGGLE.on;
+    if (nextExit) $('staytext').textContent = 'Exclude sets rotating out on ' + fmt(nextExit);
+    const leavingSoon = s => daysLeft <= ROTATION_TOGGLE.show && s.exit === nextExit;
+    $('setlist').replaceChildren(...sets.map(s =>
+            el('li', {className: leavingSoon(s) ? 'leaving' : ''}, s.name,
+                    ...(s.exit ? [el('span', {textContent: 'Leaves ' + fmt(s.exit)})] : []))));
+    fillSetMenu();
+  }
+
+  async function getJson(url){
+    const r = await fetch(url, {signal: AbortSignal.timeout(8000)});
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }
+
+  async function loadSets(){
+    try {
+      const [standard, scryfall] = await Promise.all([
+        getJson('https://whatsinstandard.com/api/v6/standard.json'),
+        getJson(API + 'sets'),
+      ]);
+      // Only sets that exist in paper. Digital-only sets are left out.
+      const paper = new Map(scryfall.data.filter(s => !s.digital).map(s => [s.code, s.name]));
+      const now = Date.now();
+      const live = standard.sets
+              .filter(s => s.code && Date.parse(s.enterDate?.exact) <= now && !(Date.parse(s.exitDate?.exact) <= now))
+              .map(s => ({code: s.code.toLowerCase(), exit: Date.parse(s.exitDate?.exact) || null}))
+              .filter(s => paper.has(s.code))
+              .map(s => ({...s, name: paper.get(s.code)}));
+      if (!live.length) throw new Error('empty');
+      sets = live;
+    } catch {
+      $('warn').textContent = 'Couldn’t update the set list, so a saved copy is in use. New sets may be missing.';
+    }
+    showSets();
+  }
+
+  // ----- Scryfall requests, sent one at a time -----
+  let queue = Promise.resolve();
+
+  // Returns null if the request is no longer wanted by the time its turn comes.
+  function get(url, wanted = () => true){
+    const job = queue.then(() => wanted() ? request(url) : null);
+    queue = job.then(r => r && wait(GAP), () => wait(GAP));
+    return job;
+  }
+
+  async function request(url){
+    let r;
+    try { r = await fetch(url, {signal: AbortSignal.timeout(15000)}); } // a stuck request would block the queue
+    catch { throw new Error('Couldn’t reach Scryfall. Check your connection and try again.'); }
+    if (r.status === 429) throw new Error('Scryfall is getting too many requests. Wait a minute, then try again.');
+    const body = await r.json().catch(() => ({}));
+    if (r.status === 404) return {data: [], total_cards: 0, warnings: body.warnings};
+    if (!r.ok) throw new Error(body.details || `Scryfall had a problem (error ${r.status}). Try again in a minute.`);
+    return body;
+  }
+
+  const searchUrl = (q, params = {}) => API + 'cards/search?' + new URLSearchParams({q, ...params});
+
+  // Every name a card can be listed under, including each face.
+  const keysOf = c => new Set([c.name, c.flavor_name, c.printed_name, ...(c.card_faces || []).map(f => f.name)]
+          .filter(Boolean).map(key));
+
+  // Looks up many exact names. Returns a Map from name key to matching cards.
+  async function lookup(names, extra = '', params = {}, wanted){
+    const groups = [];
+    let length = Infinity;
+    for (const name of names){
+      const term = `!"${name.replace(/"/g, '').replace(' /// ', ' // ')}"`;
+      if (length + term.length > 950 - extra.length){ groups.push([]); length = 0; } // keeps each query short enough for Scryfall
+      groups.at(-1).push(term);
+      length += term.length + 4;
+    }
+    const found = new Map();
+    for (const group of groups){
+      let url = searchUrl(`(${group.join(' or ')}) ${extra}`, params);
+      while (url){
+        const res = await get(url, wanted);
+        if (!res) throw new Error('stale');
+        for (const c of res.data){
+          for (const k of keysOf(c)){
+            if (found.has(k)) found.get(k).push(c);
+            else found.set(k, [c]);
+          }
+        }
+        url = res.next_page;
       }
     }
+    return found;
   }
-  return found;
-}
 
-function cardLink(c){
-  const src = (c.image_uris || c.card_faces?.[0]?.image_uris)?.normal || '';
-  return el('a', {href: c.scryfall_uri, target: '_blank', rel: 'noopener'},
-    el('img', {loading: 'lazy', alt: c.name, src}));
-}
-
-// ----- Tabs -----
-const TABS = ['search', 'deck', 'rules', 'bans', 'discord'];
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.tab));
-$('banlink').onclick = e => { e.preventDefault(); show('bans'); };
-function show(tab){
-  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === tab));
-  TABS.forEach(id => $(id).hidden = id !== tab);
-  if (tab === 'bans') loadBans();
-}
-
-// ----- Search filters -----
-// Fill both mana value menus with Any and 0 to 10
-for (const id of ['mvmin', 'mvmax']){
-  $(id).append(new Option('Any', ''));
-  for (let n = 0; n <= 10; n++) $(id).append(new Option(n, n));
-}
-
-const colorButtons = [...document.querySelectorAll('#colors button')];
-const picked = () => colorButtons.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.c).join('');
-
-function pickColors(colors){
-  colorButtons.forEach(b => b.setAttribute('aria-pressed', colors.includes(b.dataset.c)));
-  $('match').hidden = !picked() || picked() === 'c';
-}
-
-colorButtons.forEach(b => b.onclick = () => {
-  const c = b.dataset.c, now = picked();
-  if (now.includes(c)) pickColors(now.replace(c, ''));
-  else pickColors(c === 'c' ? 'c' : now.replace('c', '') + c); // colorless can't be combined
-  search();
-});
-
-function colorQuery(){
-  const c = picked();
-  if (!c) return '';
-  return c === 'c' ? 'c=c' : $('match').value + c;
-}
-
-function mvQuery(){
-  let min = $('mvmin').value, max = $('mvmax').value;
-  if (min && max && +min > +max) [min, max] = [max, min]; // picked the wrong way round
-  const hideLands = (min || max) && $('type').value !== 't:land';
-  return [min && `mv>=${min}`, max && `mv<=${max}`, hideLands && '-t:land'].filter(Boolean).join(' ');
-}
-
-// Starting value of every menu
-const FILTERS = {match: 'id<=', type: '', set: '', mvmin: '', mvmax: ''};
-const SORTING = {sort: 'name', dir: 'asc'};
-const MENUS = {...FILTERS, ...SORTING};
-
-$('clear').onclick = () => {
-  pickColors('');
-  for (const id in FILTERS) $(id).value = FILTERS[id];
-  search();
-};
-
-// ----- Card search -----
-let next = null, run = 0;
-async function search(more = false){
-  const mine = more ? run : ++run;
-  const wanted = () => mine === run;
-  let url = next;
-  if (!more){
-    const q = $('q').value.trim();
-    const parts = [q && `(${q})`, colorQuery(), $('type').value, mvQuery(), $('set').value && 'e:' + $('set').value, rules()];
-    url = searchUrl(parts.filter(Boolean).join(' '), {order: $('sort').value, dir: $('dir').value});
-    next = null;
-    $('grid').textContent = '';
-    $('clear').hidden = !picked() && ['type', 'set', 'mvmin', 'mvmax'].every(id => !$(id).value);
+  function cardLink(c){
+    const src = (c.image_uris || c.card_faces?.[0]?.image_uris)?.normal || '';
+    return el('a', {href: c.scryfall_uri, target: '_blank', rel: 'noopener'},
+            el('img', {loading: 'lazy', alt: c.name, src}));
   }
-  $('more').hidden = true;
-  $('status').textContent = more ? 'Loading more…' : 'Searching…';
-  try {
-    const res = await get(url, wanted);
-    if (!res || !wanted()) return;
-    for (const c of res.data){
-      const a = cardLink(c);
-      if (bans.has(key(c.name))) a.append(el('strong', {className: 'bad', textContent: 'Banned'}));
-      $('grid').append(a);
-    }
-    next = res.next_page || null;
-    $('more').hidden = !next;
-    const count = res.total_cards
-      ? `${res.total_cards} ${res.total_cards === 1 ? 'card' : 'cards'}.`
-      : 'No cards match. Try a broader search.';
-    $('status').textContent = [count, ...(res.warnings || [])].join(' ');
-  } catch (e) {
-    if (!wanted()) return;
-    $('status').textContent = e.message;
-    $('more').hidden = !next; // keep the button so people can retry
+
+  // ----- Tabs -----
+  const TABS = ['search', 'deck', 'rules', 'bans', 'discord'];
+  document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+    show(b.dataset.tab);
+    history.replaceState(null, '', '#' + b.dataset.tab); // reloading keeps the same tab open
+  });
+  function show(tab){
+    document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === tab));
+    TABS.forEach(id => $(id).hidden = id !== tab);
+    if (tab === 'bans') loadBans();
   }
-}
-$('go').onclick = () => search();
-$('q').onkeydown = e => { if (e.key === 'Enter') search(); };
-Object.keys(MENUS).forEach(id => $(id).onchange = () => search());
-$('more').onclick = () => search(true);
 
-// ----- Reading decklists -----
-const heading = words => new RegExp(`^(?://\\s*|#\\s*)?(?:${words})[:\\s]*(?:[(\\[]\\d+[)\\]])?[:\\s]*$`, 'i');
-const SIDE_HEADING = heading('sideboard|side');
-const MAIN_HEADING = heading('deck|main|mainboard|maindeck|main deck');
-const SKIP_HEADING = heading('maybeboard|considering|tokens');
-const OTHER_HEADING = heading('about|companion|creatures?|instants?|sorcery|sorceries|instants and sorceries|artifacts?|enchantments?|planeswalkers?|battles?|lands?|spells?|other spells|other');
+  // ----- Search filters -----
+  // Fill both mana value menus with Any and 0 to 10
+  for (const id of ['mvmin', 'mvmax']){
+    $(id).append(new Option('Any', ''));
+    for (let n = 0; n <= 10; n++) $(id).append(new Option(n, n));
+  }
 
-function parse(text){
-  const lines = text.split('\n').map(l => l.trim().replace(/[‘’]/g, "'"));
-  const entries = [], unread = [];
-  let part = 'main', block = 0, explicit = false;
+  const colorButtons = [...document.querySelectorAll('#colors button')];
+  const picked = () => colorButtons.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.c).join('');
 
-  lines.forEach((line, i) => {
-    if (!line){ block++; return; }
-    if (SIDE_HEADING.test(line)){ part = 'side'; explicit = true; return; }
-    if (MAIN_HEADING.test(line)){ part = 'main'; return; }
-    if (SKIP_HEADING.test(line)){ part = 'skip'; return; }
-    if (OTHER_HEADING.test(line) || /^(\/\/|#)/.test(line)) return;
-    if (/^name\s/i.test(line) && /^about$/i.test(lines[i - 1] || '')) return; // Arena deck title
-    if (part === 'skip') return;
+  function pickColors(colors){
+    colorButtons.forEach(b => b.setAttribute('aria-pressed', colors.includes(b.dataset.c)));
+    $('match').hidden = !picked() || picked() === 'c';
+  }
 
-    const sb = /^SB:\s*/i.test(line);
-    if (sb) explicit = true;
-    const m = line.replace(/^SB:\s*/i, '').match(/^(\d+)x?\s+(.+)$/i);
-    if (!m){ unread.push(line); return; }
-    const name = m[2]
-      .replace(/^\[\w*\]\s*/, '')                    // [SET] before the name
-      .replace(/(?:\s+\*[a-z]+\*)+$/i, '')           // foil marks such as *F*
-      .replace(/\s+\([a-z0-9]+\)(?:\s+\S+)?$/i, '')  // (SET) 123 after the name
-      .trim();
-    if (+m[1]) entries.push({n: +m[1], name, block, side: sb || part === 'side'});
+  colorButtons.forEach(b => b.onclick = () => {
+    const c = b.dataset.c, now = picked();
+    if (now.includes(c)) pickColors(now.replace(c, ''));
+    else pickColors(c === 'c' ? 'c' : now.replace('c', '') + c); // colorless can't be combined
+    search();
   });
 
-  const sum = list => list.reduce((t, e) => t + e.n, 0);
-
-  // No sideboard line: a small last group in a list of over 60 cards is probably the sideboard.
-  let guessed = false;
-  if (!explicit && entries.length){
-    const last = entries.at(-1).block;
-    const group = entries.filter(e => e.block === last);
-    if (group.length < entries.length && sum(group) <= FORMAT.side && sum(entries) > FORMAT.main){
-      group.forEach(e => e.side = true);
-      guessed = true;
-    }
+  function colorQuery(){
+    const c = picked();
+    if (!c) return '';
+    return c === 'c' ? 'c=c' : $('match').value + c;
   }
 
-  const cards = new Map();
-  for (const e of entries){
-    const k = key(e.name);
-    const c = cards.get(k) || {name: e.name, n: 0, main: 0, side: 0};
-    c.n += e.n;
-    c[e.side ? 'side' : 'main'] += e.n;
-    cards.set(k, c);
-  }
-  return {cards, unread, guessed, main: sum(entries.filter(e => !e.side)), side: sum(entries.filter(e => e.side))};
-}
-
-// ----- Deck overview -----
-const TYPES = {Creature: 'Creatures', Planeswalker: 'Planeswalkers', Instant: 'Instants', Sorcery: 'Sorceries',
-  Artifact: 'Artifacts', Enchantment: 'Enchantments', Battle: 'Battles', Other: 'Other', Land: 'Lands'};
-const COLORS = {W: 'White', U: 'Blue', B: 'Black', R: 'Red', G: 'Green', C: 'Colorless'};
-
-function typeOf(c){
-  const line = (c.type_line || c.card_faces?.[0]?.type_line || '').split(' // ')[0];
-  if (line.includes('Land')) return 'Land'; // artifact lands and similar count as lands
-  return Object.keys(TYPES).find(t => line.includes(t)) || 'Other';
-}
-
-function colorsOf(c){
-  const colors = c.colors || c.card_faces?.[0]?.colors || [];
-  return colors.length ? colors : ['C'];
-}
-
-function barChart(title, note, items){
-  const top = Math.max(1, ...items.map(i => i.n));
-  return el('div', {className: 'chart'},
-    el('h3', {textContent: title}),
-    el('p', {textContent: note}),
-    ...items.map(i => {
-      const track = el('span');
-      if (i.n){
-        const bar = el('span', {className: 'bar'});
-        bar.style.width = i.n / top * 100 + '%';
-        if (i.fill) bar.style.background = i.fill;
-        track.append(bar);
-      }
-      return el('div', {className: 'barrow'}, el('span', {textContent: i.label}), track, el('span', {textContent: i.n}));
-    }));
-}
-
-function cardGroup(title, rows, part){
-  const total = rows.reduce((t, r) => t + r[part], 0);
-  const sorted = [...rows].sort((a, b) => (a.card.cmc || 0) - (b.card.cmc || 0) || a.card.name.localeCompare(b.card.name));
-  return [
-    el('h3', {textContent: `${title} (${total})`}),
-    el('div', {className: 'deckgrid'}, ...sorted.map(r => el('div', {className: r.legal ? 'tile' : 'tile illegal'},
-      cardLink(r.card),
-      el('div', {className: r.legal ? '' : 'bad', textContent: `${r[part]}×${r.legal ? '' : ' not legal'}`}))))
-  ];
-}
-
-// rows: {card, main, side, legal}
-function showOverview(rows){
-  const main = rows.filter(r => r.main), side = rows.filter(r => r.side);
-  const spells = main.filter(r => typeOf(r.card) !== 'Land');
-  const count = test => spells.filter(test).reduce((t, r) => t + r.main, 0);
-  const out = [];
-
-  if (spells.length){
-    const total = count(() => true);
-    const average = spells.reduce((t, r) => t + (r.card.cmc || 0) * r.main, 0) / total;
-    const curve = Array.from({length: 8}, (_, v) => ({
-      label: v === 7 ? '7 or more' : String(v),
-      n: count(r => v === 7 ? r.card.cmc >= 7 : Math.floor(r.card.cmc || 0) === v)
-    }));
-    const colors = Object.entries(COLORS)
-      .map(([c, label]) => ({label, fill: `var(--m${c.toLowerCase()})`, n: count(r => colorsOf(r.card).includes(c))}))
-      .filter(i => i.n);
-    out.push(el('div', {className: 'charts'},
-      barChart('Mana curve', `Average mana value ${average.toFixed(1)}, lands not included.`, curve),
-      barChart('Colors', 'Multicolor cards count once for each color.', colors)));
+  function mvQuery(){
+    let min = $('mvmin').value, max = $('mvmax').value;
+    if (min && max && +min > +max) [min, max] = [max, min]; // picked the wrong way round
+    const hideLands = (min || max) && $('type').value !== 't:land';
+    return [min && `mv>=${min}`, max && `mv<=${max}`, hideLands && '-t:land'].filter(Boolean).join(' ');
   }
 
-  for (const [type, title] of Object.entries(TYPES)){
-    const group = main.filter(r => typeOf(r.card) === type);
-    if (group.length) out.push(...cardGroup(title, group, 'main'));
-  }
-  if (side.length) out.push(...cardGroup('Sideboard', side, 'side'));
-  if (out.length) out.unshift(el('h2', {textContent: 'Deck overview'}));
-  $('overview').replaceChildren(...out);
-}
+  // Starting value of every menu
+  const FILTERS = {match: 'id<=', type: '', set: '', mvmin: '', mvmax: ''};
+  const SORTING = {sort: 'name', dir: 'asc'};
+  const MENUS = {...FILTERS, ...SORTING};
 
-// ----- Deck check -----
-function unlimited(c){
-  if (!c) return false;
-  const text = [c.oracle_text, ...(c.card_faces || []).map(f => f.oracle_text)].join(' ');
-  return /^Basic\b/.test(c.type_line || '') || /A deck can have any number/.test(text);
-}
-
-// Explains why a card isn't legal.
-function reason(name, current, any, guess){
-  if (current){
-    const rarities = [...new Set(current.map(c => c.rarity))];
-    if (rarities.includes('common')) return `${name} is legal now, but rotates out on ${fmt(nextExit)}. Untick “Exclude sets rotating out” at the top to allow it.`;
-    return `${name} is ${rarities.join(' and ')} in Standard, not common.`;
-  }
-  if (any){
-    const status = any[0].legalities?.standard;
-    if (status === 'banned') return `${name} is banned in Standard.`;
-    if (status === 'legal') return `${name} is legal in Standard, but has no paper printing in a current set.`;
-    return `${name} isn’t in Standard. It has rotated out or was never in it.`;
-  }
-  return `There’s no card called “${name}”. ` + (guess ? `Did you mean ${guess}?` : 'Check the spelling.');
-}
-
-let checkRun = 0;
-async function check(){
-  const mine = ++checkRun;
-  const wanted = () => mine === checkRun;
-  const out = $('result');
-  const {cards, unread, guessed, main, side} = parse($('list').value);
-  $('overview').textContent = '';
-  if (!cards.size){ out.textContent = 'No cards found. Use lines like “4 Card Name”.'; return; }
-  out.textContent = 'Checking…';
-  try {
-    const all = [...cards];
-    const names = all.filter(([k]) => !BASICS.has(k));
-    const find = (list, extra, params) => lookup(list.map(([, c]) => c.name), extra, params, wanted);
-
-    const legal = await find(all, rules());
-    const missing = names.filter(([k]) => !legal.has(k));
-    const current = await find(missing, `${POOL} ${setQuery(false)}`, {unique: 'prints'});
-    const lost = missing.filter(([k]) => !current.has(k));
-    const any = await find(lost);
-    const guesses = new Map();
-    for (const [k, c] of lost.filter(([k]) => !any.has(k)).slice(0, 10)){
-      const g = await get(API + 'cards/named?' + new URLSearchParams({fuzzy: c.name}), wanted);
-      if (g?.name) guesses.set(k, g.name);
-    }
-    if (!wanted()) return;
-
-    const cardFor = k => (legal.get(k) || current.get(k) || any.get(k))?.[0];
-    const isBanned = k => bans.has(k) || (cardFor(k) && bans.has(key(cardFor(k).name)));
-
-    const problems = unread.map(l => `Couldn’t read “${l}”. Start the line with a number, like “4 Card Name”.`);
-    if (main < FORMAT.main) problems.push(`Main deck has ${main} cards, needs at least ${FORMAT.main}.`);
-    if (side > FORMAT.side) problems.push(`Sideboard has ${side} cards, maximum is ${FORMAT.side}.`);
-    for (const [k, c] of names){
-      if (isBanned(k)) problems.push(`${c.name} is on the Stauper ban list.`);
-      else if (!legal.has(k)) problems.push(reason(c.name, current.get(k), any.get(k), guesses.get(k)));
-      if (c.n > FORMAT.copies && !unlimited(cardFor(k))) problems.push(`${c.name}: ${c.n} copies, maximum is ${FORMAT.copies}.`);
-    }
-
-    out.replaceChildren(el('h2', {
-      className: problems.length ? 'bad' : 'ok',
-      textContent: problems.length ? 'Not legal yet' : `Legal: ${main} main, ${side} sideboard`
-    }));
-    if (guessed) out.append(el('p', {textContent: 'There was no “Sideboard” line, so the last group was read as your sideboard. If that’s wrong, remove the blank line above it.'}));
-    out.append(el('ul', {}, ...problems.map(t => el('li', {textContent: t}))));
-
-    showOverview(all.filter(([k]) => cardFor(k)).map(([k, c]) => ({
-      card: cardFor(k), main: c.main, side: c.side,
-      legal: BASICS.has(k) || (legal.has(k) && !isBanned(k))
-    })));
-  } catch (e) {
-    if (wanted()) out.textContent = e.message;
-  }
-}
-$('check').onclick = check;
-$('file').onchange = async e => {
-  const file = e.target.files[0];
-  if (!file) return;
-  $('list').value = await file.text();
-  e.target.value = ''; // lets people open the same file again
-};
-
-// ----- Share links -----
-async function copyLink(button, hash){
-  const label = button.dataset.label ||= button.textContent;
-  try {
-    await navigator.clipboard.writeText(location.href.split('#')[0] + hash);
-    button.textContent = 'Link copied';
-  } catch {
-    location.hash = hash;
-    button.textContent = 'Copy it from the address bar';
-  }
-  setTimeout(() => button.textContent = label, 3000);
-}
-
-function searchHash(){
-  const s = new URLSearchParams();
-  if ($('q').value.trim()) s.set('q', $('q').value.trim());
-  if (picked()) s.set('colors', picked());
-  for (const id in MENUS) if ($(id).value !== MENUS[id]) s.set(id, $(id).value);
-  if (!$('staywrap').hidden) s.set('stay', $('stay').checked ? '1' : '0');
-  return '#search?' + s;
-}
-
-function applySearch(s){
-  $('q').value = s.get('q') || '';
-  pickColors(s.get('colors') || '');
-  if (s.has('stay') && !$('staywrap').hidden) $('stay').checked = s.get('stay') === '1';
-  fillSetMenu();
-  for (const id in MENUS) setSelect(id, s.get(id) ?? MENUS[id]);
-}
-
-$('share').onclick = () => copyLink($('share'), '#deck=' + encodeURIComponent($('list').value));
-$('sharesearch').onclick = () => copyLink($('sharesearch'), searchHash());
-
-// Opens a shared deck or search. Returns true if it started a card search.
-function openLink(){
-  if (location.hash.startsWith('#search?')){
-    applySearch(new URLSearchParams(location.hash.slice(8)));
-    show('search');
+  $('clear').onclick = () => {
+    pickColors('');
+    for (const id in FILTERS) $(id).value = FILTERS[id];
     search();
-    return true;
+  };
+
+  // ----- Card search -----
+  let next = null, run = 0;
+  async function search(more = false){
+    const mine = more ? run : ++run;
+    const wanted = () => mine === run;
+    let url = next;
+    if (!more){
+      const q = $('q').value.trim();
+      const parts = [q && `(${q})`, colorQuery(), $('type').value, mvQuery(), $('set').value && 'e:' + $('set').value, rules()];
+      url = searchUrl(parts.filter(Boolean).join(' '), {order: $('sort').value, dir: $('dir').value});
+      next = null;
+      $('grid').textContent = '';
+      $('clear').hidden = !picked() && ['type', 'set', 'mvmin', 'mvmax'].every(id => !$(id).value);
+    }
+    $('more').hidden = true;
+    $('status').textContent = more ? 'Loading more…' : 'Searching…';
+    try {
+      const res = await get(url, wanted);
+      if (!res || !wanted()) return;
+      for (const c of res.data){
+        const a = cardLink(c);
+        if (bans.has(key(c.name))) a.append(el('strong', {className: 'bad', textContent: 'Banned'}));
+        $('grid').append(a);
+      }
+      next = res.next_page || null;
+      $('more').hidden = !next;
+      const count = res.total_cards
+              ? `${res.total_cards} ${res.total_cards === 1 ? 'card' : 'cards'}.`
+              : 'No cards match. Try a broader search.';
+      $('status').textContent = [count, ...(res.warnings || [])].join(' ');
+    } catch (e) {
+      if (!wanted()) return;
+      $('status').textContent = e.message;
+      $('more').hidden = !next; // keep the button so people can retry
+    }
   }
-  if (location.hash.startsWith('#deck=')){
-    try { $('list').value = decodeURIComponent(location.hash.slice(6)); }
-    catch { return false; }
-    show('deck');
-    check();
+  $('go').onclick = () => search();
+  $('q').onkeydown = e => { if (e.key === 'Enter') search(); };
+  Object.keys(MENUS).forEach(id => $(id).onchange = () => search());
+  $('more').onclick = () => search(true);
+
+  // ----- Reading decklists -----
+  const heading = words => new RegExp(`^(?://\\s*|#\\s*)?(?:${words})[:\\s]*(?:[(\\[]\\d+[)\\]])?[:\\s]*$`, 'i');
+  const SIDE_HEADING = heading('sideboard|side');
+  const MAIN_HEADING = heading('deck|main|mainboard|maindeck|main deck');
+  const SKIP_HEADING = heading('maybeboard|considering|tokens');
+  const OTHER_HEADING = heading('about|companion|creatures?|instants?|sorcery|sorceries|instants and sorceries|artifacts?|enchantments?|planeswalkers?|battles?|lands?|spells?|other spells|other');
+
+  function parse(text){
+    const lines = text.split('\n').map(l => l.trim().replace(/[‘’]/g, "'"));
+    const entries = [], unread = [];
+    let part = 'main', block = 0, explicit = false;
+
+    lines.forEach((line, i) => {
+      if (!line){ block++; return; }
+      if (SIDE_HEADING.test(line)){ part = 'side'; explicit = true; return; }
+      if (MAIN_HEADING.test(line)){ part = 'main'; return; }
+      if (SKIP_HEADING.test(line)){ part = 'skip'; return; }
+      if (OTHER_HEADING.test(line) || /^(\/\/|#)/.test(line)) return;
+      if (/^name\s/i.test(line) && /^about$/i.test(lines[i - 1] || '')) return; // Arena deck title
+      if (part === 'skip') return;
+
+      const sb = /^SB:\s*/i.test(line);
+      if (sb) explicit = true;
+      const m = line.replace(/^SB:\s*/i, '').match(/^(\d+)x?\s+(.+)$/i);
+      if (!m){ unread.push(line); return; }
+      const name = m[2]
+              .replace(/^\[\w*\]\s*/, '')                    // [SET] before the name
+              .replace(/(?:\s+\*[a-z]+\*)+$/i, '')           // foil marks such as *F*
+              .replace(/\s+\([a-z0-9]+\)(?:\s+\S+)?$/i, '')  // (SET) 123 after the name
+              .trim();
+      if (+m[1]) entries.push({n: +m[1], name, block, side: sb || part === 'side'});
+    });
+
+    const sum = list => list.reduce((t, e) => t + e.n, 0);
+
+    // No sideboard line: a small last group in a list of over 60 cards is probably the sideboard.
+    let guessed = false;
+    if (!explicit && entries.length){
+      const last = entries.at(-1).block;
+      const group = entries.filter(e => e.block === last);
+      if (group.length < entries.length && sum(group) <= FORMAT.side && sum(entries) > FORMAT.main){
+        group.forEach(e => e.side = true);
+        guessed = true;
+      }
+    }
+
+    const cards = new Map();
+    for (const e of entries){
+      const k = key(e.name);
+      const c = cards.get(k) || {name: e.name, n: 0, main: 0, side: 0};
+      c.n += e.n;
+      c[e.side ? 'side' : 'main'] += e.n;
+      cards.set(k, c);
+    }
+    return {cards, unread, guessed, main: sum(entries.filter(e => !e.side)), side: sum(entries.filter(e => e.side))};
   }
-  if (TABS.includes(location.hash.slice(1))) 
-    show(location.hash.slice(1));
-  return false;
-}
-window.addEventListener('hashchange', openLink);
 
-// ----- Rules and ban list pages -----
-$('intro').textContent = INTRO;
-$('rulelist').append(...RULE_LIST.map(t => el('li', {textContent: t})));
-$('experience').append(...EXPERIENCE.map(t => el('p', {textContent: t})));
+  // ----- Deck overview -----
+  const TYPES = {Creature: 'Creatures', Planeswalker: 'Planeswalkers', Instant: 'Instants', Sorcery: 'Sorceries',
+    Artifact: 'Artifacts', Enchantment: 'Enchantments', Battle: 'Battles', Other: 'Other', Land: 'Lands'};
+  const COLORS = {W: 'White', U: 'Blue', B: 'Black', R: 'Red', G: 'Green', C: 'Colorless'};
 
-function renderBans(found){
-  $('banlist').replaceChildren(...[...bans].map(([k, b]) => {
-    const card = found?.get(k)?.[0];
-    const text = el('div', {},
-      el('h3', {textContent: card ? card.name : b.card}),
-      el('p', {textContent: 'Banned ' + fmt(day(b.date))}),
-      el('p', {textContent: b.reason || ''}));
-    if (found && !card) text.append(el('p', {className: 'bad', textContent: 'Scryfall has no card with this exact name, so this ban isn’t working. Check the spelling.'}));
-    return el('div', {className: 'ban'}, ...(card ? [cardLink(card)] : []), text);
-  }));
-}
-
-let bansLoaded = false;
-async function loadBans(){
-  if (bansLoaded || !bans.size) return;
-  bansLoaded = true;
-  try {
-    renderBans(await lookup([...bans.values()].map(b => b.card)));
-    $('banstatus').textContent = '';
-  } catch {
-    bansLoaded = false;
-    $('banstatus').textContent = 'Couldn’t load the card images. Open this tab again to retry.';
+  function typeOf(c){
+    const line = (c.type_line || c.card_faces?.[0]?.type_line || '').split(' // ')[0];
+    if (line.includes('Land')) return 'Land'; // artifact lands and similar count as lands
+    return Object.keys(TYPES).find(t => line.includes(t)) || 'Other';
   }
-}
 
-renderBans();
-if (!bans.size) $('banstatus').textContent = 'No cards are banned right now.';
-$('banlog').append(...(banHistory.length
-  ? [...banHistory].reverse().map(h => el('li', {textContent:
-      `${fmt(day(h.date))}: ${h.card} ${h.action === 'unbanned' ? 'unbanned' : 'banned'}.${h.reason ? ' ' + h.reason : ''}`}))
-  : [el('li', {textContent: 'No changes yet.'})]));
+  function colorsOf(c){
+    const colors = c.colors || c.card_faces?.[0]?.colors || [];
+    return colors.length ? colors : ['C'];
+  }
 
-// ----- Start -----
-$('stay').onchange = () => {
-  fillSetMenu();
-  search();
-  if ($('result').textContent) check();
-};
-loadSets().then(() => { if (!openLink()) search(); });
+  function barChart(title, note, items){
+    const top = Math.max(1, ...items.map(i => i.n));
+    return el('div', {className: 'chart'},
+            el('h3', {textContent: title}),
+            el('p', {textContent: note}),
+            ...items.map(i => {
+              const track = el('span');
+              if (i.n){
+                const bar = el('span', {className: 'bar'});
+                bar.style.width = i.n / top * 100 + '%';
+                if (i.fill) bar.style.background = i.fill;
+                track.append(bar);
+              }
+              return el('div', {className: 'barrow'}, el('span', {textContent: i.label}), track, el('span', {textContent: i.n}));
+            }));
+  }
+
+  function cardGroup(title, rows, part){
+    const total = rows.reduce((t, r) => t + r[part], 0);
+    const sorted = [...rows].sort((a, b) => (a.card.cmc || 0) - (b.card.cmc || 0) || a.card.name.localeCompare(b.card.name));
+    return [
+      el('h3', {textContent: `${title} (${total})`}),
+      el('div', {className: 'deckgrid'}, ...sorted.map(r => el('div', {className: r.legal ? 'tile' : 'tile illegal'},
+              cardLink(r.card),
+              el('div', {className: r.legal ? '' : 'bad', textContent: `${r[part]}×${r.legal ? '' : ' not legal'}`}))))
+    ];
+  }
+
+  // rows: {card, main, side, legal}
+  function showOverview(rows){
+    const main = rows.filter(r => r.main), side = rows.filter(r => r.side);
+    const spells = main.filter(r => typeOf(r.card) !== 'Land');
+    const count = test => spells.filter(test).reduce((t, r) => t + r.main, 0);
+    const out = [];
+
+    if (spells.length){
+      const total = count(() => true);
+      const average = spells.reduce((t, r) => t + (r.card.cmc || 0) * r.main, 0) / total;
+      const curve = Array.from({length: 8}, (_, v) => ({
+        label: v === 7 ? '7 or more' : String(v),
+        n: count(r => v === 7 ? r.card.cmc >= 7 : Math.floor(r.card.cmc || 0) === v)
+      }));
+      const colors = Object.entries(COLORS)
+              .map(([c, label]) => ({label, fill: `var(--m${c.toLowerCase()})`, n: count(r => colorsOf(r.card).includes(c))}))
+              .filter(i => i.n);
+      out.push(el('div', {className: 'charts'},
+              barChart('Mana curve', `Average mana value ${average.toFixed(1)}, lands not included.`, curve),
+              barChart('Colors', 'Multicolor cards count once for each color.', colors)));
+    }
+
+    for (const [type, title] of Object.entries(TYPES)){
+      const group = main.filter(r => typeOf(r.card) === type);
+      if (group.length) out.push(...cardGroup(title, group, 'main'));
+    }
+    if (side.length) out.push(...cardGroup('Sideboard', side, 'side'));
+    if (out.length) out.unshift(el('h2', {textContent: 'Deck overview'}));
+    $('overview').replaceChildren(...out);
+  }
+
+  // ----- Deck check -----
+  function unlimited(c){
+    if (!c) return false;
+    const text = [c.oracle_text, ...(c.card_faces || []).map(f => f.oracle_text)].join(' ');
+    return /^Basic\b/.test(c.type_line || '') || /A deck can have any number/.test(text);
+  }
+
+  // Explains why a card isn't legal.
+  function reason(name, current, any, guess){
+    if (current){
+      const rarities = [...new Set(current.map(c => c.rarity))];
+      if (rarities.includes('common')) return `${name} is legal now, but rotates out on ${fmt(nextExit)}. Untick “Exclude sets rotating out” at the top to allow it.`;
+      return `${name} is ${rarities.join(' and ')} in Standard, not common.`;
+    }
+    if (any){
+      const status = any[0].legalities?.standard;
+      if (status === 'banned') return `${name} is banned in Standard.`;
+      if (status === 'legal') return `${name} is legal in Standard, but has no paper printing in a current set.`;
+      return `${name} isn’t in Standard. It has rotated out or was never in it.`;
+    }
+    return `There’s no card called “${name}”. ` + (guess ? `Did you mean ${guess}?` : 'Check the spelling.');
+  }
+
+  let checkRun = 0;
+  async function check(){
+    const mine = ++checkRun;
+    const wanted = () => mine === checkRun;
+    const out = $('result');
+    const {cards, unread, guessed, main, side} = parse($('list').value);
+    $('overview').textContent = '';
+    if (!cards.size){ out.textContent = 'No cards found. Use lines like “4 Card Name”.'; return; }
+    out.textContent = 'Checking…';
+    try {
+      const all = [...cards];
+      const names = all.filter(([k]) => !BASICS.has(k));
+      const find = (list, extra, params) => lookup(list.map(([, c]) => c.name), extra, params, wanted);
+
+      const legal = await find(all, rules());
+      const missing = names.filter(([k]) => !legal.has(k));
+      const current = await find(missing, `${POOL} ${setQuery(false)}`, {unique: 'prints'});
+      const lost = missing.filter(([k]) => !current.has(k));
+      const any = await find(lost);
+      const guesses = new Map();
+      for (const [k, c] of lost.filter(([k]) => !any.has(k)).slice(0, 10)){
+        const g = await get(API + 'cards/named?' + new URLSearchParams({fuzzy: c.name}), wanted);
+        if (g?.name) guesses.set(k, g.name);
+      }
+      if (!wanted()) return;
+
+      const cardFor = k => (legal.get(k) || current.get(k) || any.get(k))?.[0];
+      const isBanned = k => bans.has(k) || (cardFor(k) && bans.has(key(cardFor(k).name)));
+
+      const problems = unread.map(l => `Couldn’t read “${l}”. Start the line with a number, like “4 Card Name”.`);
+      if (main < FORMAT.main) problems.push(`Main deck has ${main} cards, needs at least ${FORMAT.main}.`);
+      if (side > FORMAT.side) problems.push(`Sideboard has ${side} cards, maximum is ${FORMAT.side}.`);
+      for (const [k, c] of names){
+        if (isBanned(k)) problems.push(`${c.name} is on the Stauper ban list.`);
+        else if (!legal.has(k)) problems.push(reason(c.name, current.get(k), any.get(k), guesses.get(k)));
+        if (c.n > FORMAT.copies && !unlimited(cardFor(k))) problems.push(`${c.name}: ${c.n} copies, maximum is ${FORMAT.copies}.`);
+      }
+
+      out.replaceChildren(el('h2', {
+        className: problems.length ? 'bad' : 'ok',
+        textContent: problems.length ? 'Not legal yet' : `Legal: ${main} main, ${side} sideboard`
+      }));
+      if (guessed) out.append(el('p', {textContent: 'There was no “Sideboard” line, so the last group was read as your sideboard. If that’s wrong, remove the blank line above it.'}));
+      out.append(el('ul', {}, ...problems.map(t => el('li', {textContent: t}))));
+
+      showOverview(all.filter(([k]) => cardFor(k)).map(([k, c]) => ({
+        card: cardFor(k), main: c.main, side: c.side,
+        legal: BASICS.has(k) || (legal.has(k) && !isBanned(k))
+      })));
+    } catch (e) {
+      if (wanted()) out.textContent = e.message;
+    }
+  }
+  $('check').onclick = check;
+  $('file').onchange = async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    $('list').value = await file.text();
+    e.target.value = ''; // lets people open the same file again
+  };
+
+  // ----- Share links -----
+  async function copyLink(button, hash){
+    const label = button.dataset.label ||= button.textContent;
+    try {
+      await navigator.clipboard.writeText(location.href.split('#')[0] + hash);
+      button.textContent = 'Link copied';
+    } catch {
+      location.hash = hash;
+      button.textContent = 'Copy it from the address bar';
+    }
+    setTimeout(() => button.textContent = label, 3000);
+  }
+
+  // The "Exclude sets" choice, so a shared link gives everyone the same result.
+  const stayParam = () => $('staywrap').hidden ? {} : {stay: $('stay').checked ? '1' : '0'};
+
+  function searchHash(){
+    const s = new URLSearchParams(stayParam());
+    if ($('q').value.trim()) s.set('q', $('q').value.trim());
+    if (picked()) s.set('colors', picked());
+    for (const id in MENUS) if ($(id).value !== MENUS[id]) s.set(id, $(id).value);
+    return '#search?' + s;
+  }
+
+  function applySearch(s){
+    $('q').value = s.get('q') || '';
+    pickColors(s.get('colors') || '');
+    for (const id in MENUS) setSelect(id, s.get(id) ?? MENUS[id]);
+  }
+
+  $('share').onclick = () => copyLink($('share'), '#deck?' + new URLSearchParams({list: $('list').value, ...stayParam()}));
+  $('sharesearch').onclick = () => copyLink($('sharesearch'), searchHash());
+
+  // Opens a tab, shared deck or shared search. Returns true if it started a card search.
+  function openLink(){
+    const hash = location.hash.replace(/^#deck=/, '#deck?list='); // older deck links
+    const [, tab, params] = hash.match(/^#(\w+)(?:\?(.*))?$/) || [];
+    if (!TABS.includes(tab)) return false;
+    show(tab);
+    if (params === undefined) return false;
+
+    const s = new URLSearchParams(params);
+    if (s.has('stay') && !$('staywrap').hidden) $('stay').checked = s.get('stay') === '1';
+    fillSetMenu();
+    if (tab === 'search'){ applySearch(s); search(); return true; }
+    if (tab === 'deck'){ $('list').value = s.get('list') || ''; check(); }
+    return false;
+  }
+  window.addEventListener('hashchange', openLink);
+
+  // ----- Rules and ban list pages -----
+  $('intro').textContent = INTRO;
+  $('rulelist').append(...RULE_LIST.map(t => el('li', {textContent: t})));
+  $('experience').append(...EXPERIENCE.map(t => el('p', {textContent: t})));
+
+  function renderBans(found){
+    $('banlist').replaceChildren(...[...bans].map(([k, b]) => {
+      const card = found?.get(k)?.[0];
+      const text = el('div', {},
+              el('h3', {textContent: card ? card.name : b.card}),
+              el('p', {textContent: 'Banned ' + fmt(day(b.date))}),
+              el('p', {textContent: b.reason || ''}));
+      if (found && !card) text.append(el('p', {className: 'bad', textContent: 'Scryfall has no card with this exact name, so this ban isn’t working. Check the spelling.'}));
+      return el('div', {className: 'ban'}, ...(card ? [cardLink(card)] : []), text);
+    }));
+  }
+
+  let bansLoaded = false;
+  async function loadBans(){
+    if (bansLoaded || !bans.size) return;
+    bansLoaded = true;
+    try {
+      renderBans(await lookup([...bans.values()].map(b => b.card)));
+      $('banstatus').textContent = '';
+    } catch {
+      bansLoaded = false;
+      $('banstatus').textContent = 'Couldn’t load the card images. Open this tab again to retry.';
+    }
+  }
+
+  renderBans();
+  if (!bans.size) $('banstatus').textContent = 'No cards are banned right now.';
+  $('banlog').append(...(banHistory.length
+          ? [...banHistory].reverse().map(h => el('li', {textContent:
+                    `${fmt(day(h.date))}: ${h.card} ${h.action === 'unbanned' ? 'unbanned' : 'banned'}.${h.reason ? ' ' + h.reason : ''}`}))
+          : [el('li', {textContent: 'No changes yet.'})]));
+
+  // ----- Start -----
+  $('stay').onchange = () => {
+    fillSetMenu();
+    search();
+    if ($('result').textContent) check();
+  };
+  loadSets().then(() => { if (!openLink()) search(); });
 </script>
 </body>
 </html>
