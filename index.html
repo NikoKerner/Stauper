@@ -14,64 +14,101 @@
 <meta name="twitter:card" content="summary_large_image">
 -->
 <style>
-:root{color-scheme:light;--bg:#eef1f4;--card:#fff;--ink:#17212e;--dim:#566273;--line:#c5ced9;--acc:#1f5f8b;--bad:#a82f2f;--ok:#23704a;--mw:#f6efcf;--mu:#9fcbe8;--mb:#a9a1a0;--mr:#f0a48a;--mg:#9bcfa9;--mc:#d5d1cd}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141a22;--card:#1d2530;--ink:#e8edf3;--dim:#9facbd;--line:#36414f;--acc:#7cc0ea;--bad:#ff8d85;--ok:#72d3a0}}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main,header,footer{max-width:960px;margin:auto;padding:16px}
-h1{font:700 3rem/1 Georgia,serif;margin:16px 0 4px}
-h2{margin:24px 0 8px}
-h3{margin:0}
-p{margin:4px 0;color:var(--dim)}
-a{color:var(--acc)}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;border-bottom:2px solid var(--line)}
-button,input,textarea,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
-button{cursor:pointer}
-nav button{border-radius:6px 6px 0 0;border-bottom:0}
-nav button[aria-current=true],.main{background:var(--acc);color:var(--bg)}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-#q{flex:1;min-width:200px}
-textarea{width:100%;min-height:240px}
+  @font-face{font-family:Figtree;src:url('figtree.ttf') format('truetype');font-weight:300 900;font-display:swap}
+  :root{color-scheme:dark;--font:Figtree,system-ui,sans-serif;
+    --bg:#141a22;--card:#1d2530;--ink:#e8edf3;--dim:#9facbd;--line:#36414f;--acc:#7cc0ea;--bad:#ff8d85;--ok:#72d3a0;
+    --mw:#f6efcf;--mu:#9fcbe8;--mb:#a9a1a0;--mr:#f0a48a;--mg:#9bcfa9;--mc:#d5d1cd}
 
-.filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0}
-.filters select{max-width:100%}
-#colors{display:flex;gap:8px;align-items:center}
-#colors button{width:40px;height:40px;padding:0;border-radius:50%;font-weight:700;color:#17212e}
-#colors [data-c=w]{background:var(--mw)}
-#colors [data-c=u]{background:var(--mu)}
-#colors [data-c=b]{background:var(--mb)}
-#colors [data-c=r]{background:var(--mr)}
-#colors [data-c=g]{background:var(--mg)}
-#colors [data-c=c]{background:var(--mc)}
-#colors [aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 5px var(--acc)}
-.range{display:flex;gap:8px;align-items:center}
-.results{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:20px 0 8px}
-.sort{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  /* The five-color line under the tabs. Picking colors in the search dims the others. */
+  body{--lw:var(--mw);--lu:var(--mu);--lb:var(--mb);--lr:var(--mr);--lg:var(--mg)}
+  body:has(#search:not([hidden]) #colors [aria-pressed=true]){--lw:var(--line);--lu:var(--line);--lb:var(--line);--lr:var(--line);--lg:var(--line)}
+  body:has(#search:not([hidden]) #colors [data-c=w][aria-pressed=true]){--lw:var(--mw)}
+  body:has(#search:not([hidden]) #colors [data-c=u][aria-pressed=true]){--lu:var(--mu)}
+  body:has(#search:not([hidden]) #colors [data-c=b][aria-pressed=true]){--lb:var(--mb)}
+  body:has(#search:not([hidden]) #colors [data-c=r][aria-pressed=true]){--lr:var(--mr)}
+  body:has(#search:not([hidden]) #colors [data-c=g][aria-pressed=true]){--lg:var(--mg)}
 
-#grid,.deckgrid{display:grid;gap:12px;margin:12px 0}
-#grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.deckgrid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
-#grid a{color:var(--ink);text-align:center;text-decoration:none}
-#grid img,.deckgrid img,.ban img{width:100%;aspect-ratio:488/680;background:var(--line);border-radius:4.5%;display:block}
-.tile{text-align:center}
-.illegal a{display:block;position:relative}
-.illegal a::after{content:"";position:absolute;inset:0;background:#d32f2f;opacity:.4;border-radius:4.5%;pointer-events:none}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--font)}
+  main,header,footer{max-width:1040px;margin:auto;padding:16px}
+  h1{font-size:clamp(3.2rem,10vw,5rem);font-weight:800;line-height:1;letter-spacing:-.03em;margin:20px 0 8px}
+  h2{font-size:1.6rem;font-weight:700;line-height:1.2;margin:36px 0 10px}
+  section>h2:first-child{margin-top:12px}
+  h3{font-size:1.1rem;font-weight:700;margin:0}
+  p{margin:4px 0;color:var(--dim)}
+  header>p{font-size:1.15rem}
+  #warn{color:var(--bad);font-size:1rem}
+  a{color:var(--acc);text-underline-offset:3px}
+  button,input,textarea,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 13px}
+  button{cursor:pointer;font-weight:600}
+  input:hover,select:hover,textarea:hover,button:hover{border-color:var(--dim)}
+  :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
-.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:12px 0 24px}
-.chart{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
-.barrow{display:grid;grid-template-columns:80px 1fr 28px;gap:8px;align-items:center;margin:4px 0}
-.barrow span:last-child{text-align:right}
-.bar{display:block;height:16px;background:var(--acc);border:1px solid var(--line);border-radius:3px}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-bottom:5px;
+    background:linear-gradient(90deg,var(--lw) 20%,var(--lu) 0 40%,var(--lb) 0 60%,var(--lr) 0 80%,var(--lg) 0) bottom/100% 5px no-repeat}
+  nav button{border-radius:8px 8px 0 0;border-bottom:0}
+  nav button[aria-current=true],.main{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 
-.ban{display:flex;gap:16px;margin:16px 0}
-.ban a{flex:0 0 130px}
-.join{display:inline-block;margin:12px 0;padding:12px 20px;border-radius:6px;background:var(--acc);color:var(--bg);font-weight:700;text-decoration:none}
-#rules li,#result li{margin:6px 0}
-#experience p{margin:0 0 12px;max-width:65ch}
-.bad{color:var(--bad)}.ok{color:var(--ok)}
-footer{font-size:.8rem;color:var(--dim)}
-@media(max-width:480px){nav{gap:4px}nav button{padding:8px;font-size:.9rem}}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  #q{flex:1;min-width:200px}
+  textarea{width:100%;min-height:240px}
+  .filters{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+  .filters select{max-width:100%;background:var(--bg)}
+  #colors{display:flex;gap:10px;align-items:center}
+  #colors button{width:42px;height:42px;padding:0;border:0;border-radius:50%;font-weight:700;color:#17212e}
+  #colors [data-c=w]{background:var(--mw)}
+  #colors [data-c=u]{background:var(--mu)}
+  #colors [data-c=b]{background:var(--mb)}
+  #colors [data-c=r]{background:var(--mr)}
+  #colors [data-c=g]{background:var(--mg)}
+  #colors [data-c=c]{background:var(--mc)}
+  #colors [aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 5px var(--acc)}
+  .range{display:flex;gap:8px;align-items:center}
+  .results{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:20px 0 8px}
+  .sort{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
+  #grid,.deckgrid{display:grid;gap:18px;margin:16px 0 28px}
+  #grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+  .deckgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  #grid a{color:var(--ink);text-align:center;text-decoration:none}
+  #grid img,.deckgrid img,.ban img{width:100%;aspect-ratio:488/680;background:var(--line);border-radius:4.5%;display:block}
+  #grid a:hover img,.deckgrid a:hover img,.ban a:hover img{outline:3px solid var(--acc);outline-offset:3px}
+  #grid strong{display:block;margin-top:9px}
+  .tile{text-align:center}
+  .tile>div{margin-top:8px}
+  /* A frame around the card, so Scryfall's image is never tinted or covered */
+  #grid a:has(.bad) img,.deckgrid .illegal a img{outline:4px solid var(--bad);outline-offset:3px}
+
+  .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:12px 0 28px}
+  .chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .barrow{display:grid;grid-template-columns:84px 1fr 28px;gap:8px;align-items:center;margin:5px 0}
+  .barrow span:last-child{text-align:right}
+  .bar{display:block;height:18px;background:var(--acc);border-radius:3px}
+
+  .ban{display:flex;gap:20px;margin:20px 0}
+  .ban a{flex:0 0 170px}
+  .ban h3{font-size:1.3rem}
+  .ban p{max-width:55ch}
+  .join{display:inline-block;margin:12px 0;padding:13px 22px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:700;text-decoration:none}
+  #rulelist{max-width:70ch}
+  #rules li,#result li{margin:7px 0}
+  #setlist{columns:3 230px;column-gap:32px}
+  #setlist li{margin:0 0 7px;break-inside:avoid}
+  #setlist span{display:block;font-size:.9rem;font-weight:400;color:var(--dim)}
+  #setlist .leaving{font-weight:700}
+  #setlist .leaving span,#setlist .leaving::marker{color:#f2c46d}
+  #experience p{margin:0 0 12px;max-width:65ch}
+  .bad{color:var(--bad)}.ok{color:var(--ok)}
+  footer{font-size:.85rem;color:var(--dim);padding-block:24px}
+
+  @media(max-width:560px){
+    nav{gap:4px}
+    nav button{padding:8px;font-size:.9rem}
+    #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .ban{gap:14px}
+    .ban a{flex-basis:120px}
+  }
 </style>
 </head>
 <body>
@@ -210,7 +247,7 @@ const BAN_HISTORY = [
 
 const FORMAT = {main: 60, side: 15, copies: 4};
 
-const INTRO = 'Commons-only Standard has been played for years as “Standard Pauper”. Stauper is our own take on it, with its own ban list.';
+const INTRO = 'Commons-only Standard isn’t a new idea: MTG Arena runs it as “Standard Pauper” for a few days once or twice a year. Stauper is our own take on it for paper Magic, with its own ban list, and you can play it whenever you like.';
 
 const RULE_LIST = [
   `Your main deck needs at least ${FORMAT.main} cards.`,
@@ -304,8 +341,10 @@ function showSets(){
   $('staywrap').hidden = daysLeft > ROTATION_TOGGLE.show;
   $('stay').checked = daysLeft <= ROTATION_TOGGLE.on;
   if (nextExit) $('staytext').textContent = 'Exclude sets rotating out on ' + fmt(nextExit);
+  const leavingSoon = s => daysLeft <= ROTATION_TOGGLE.show && s.exit === nextExit;
   $('setlist').replaceChildren(...sets.map(s =>
-          el('li', {textContent: s.name + (s.exit ? ` (leaves ${fmt(s.exit)})` : '')})));
+    el('li', {className: leavingSoon(s) ? 'leaving' : ''}, s.name,
+      ...(s.exit ? [el('span', {textContent: 'Leaves ' + fmt(s.exit)})] : []))));
   fillSetMenu();
 }
 
