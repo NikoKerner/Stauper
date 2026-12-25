@@ -66,6 +66,7 @@ textarea{width:100%;min-height:240px}
 
 .ban{display:flex;gap:16px;margin:16px 0}
 .ban a{flex:0 0 130px}
+.join{display:inline-block;margin:12px 0;padding:12px 20px;border-radius:6px;background:var(--acc);color:var(--bg);font-weight:700;text-decoration:none}
 #rules li,#result li{margin:6px 0}
 #experience p{margin:0 0 12px;max-width:65ch}
 .bad{color:var(--bad)}.ok{color:var(--ok)}
@@ -76,14 +77,15 @@ footer{font-size:.8rem;color:var(--dim)}
 <body>
 <header>
   <h1>Stauper</h1>
-  <p>Standard-legal commons, with our own ban list.</p>
+  <p>Standard-legal commons, with our own <a href="#bans" id="banlink">ban list</a>.</p>
   <p id="warn" class="bad"></p>
-  <label id="staywrap" hidden><input type="checkbox" id="stay"> <span id="staytext"></span></label>
+  <label id="staywrap" hidden><input type="checkbox" id="stay" checked> <span id="staytext"></span></label>
   <nav aria-label="Sections">
     <button data-tab="search" aria-current="true">Card search</button>
     <button data-tab="deck" aria-current="false">Deck check</button>
     <button data-tab="rules" aria-current="false">Rules</button>
     <button data-tab="bans" aria-current="false">Ban list</button>
+    <button data-tab="discord" aria-current="false">Discord</button>
   </nav>
 </header>
 <main>
@@ -176,11 +178,24 @@ footer{font-size:.8rem;color:var(--dim)}
 
   <section id="bans" hidden>
     <h2>Banned cards</h2>
+    <p>Think a card should be banned or unbanned? <a href="https://discord.gg/T2nzSmSrS4" target="_blank" rel="noopener">Tell us on Discord</a>.</p>
     <p id="banstatus" role="status"></p>
     <div id="banlist"></div>
     <h2>Change log</h2>
     <ul id="banlog"></ul>
   </section>
+
+  <section id="discord" hidden>
+    <h2>Join the Stauper Discord</h2>
+    <p>Stauper is a small format made by a couple of friends, and we decide where it goes together with the people who play it.</p>
+    <ul>
+      <li>Suggest cards to ban or unban</li>
+      <li>Talk about decks and get feedback on yours</li>
+      <li>Ask about the rules or report a problem with the site</li>
+    </ul>
+    <a class="join" href="https://discord.gg/T2nzSmSrS4" target="_blank" rel="noopener">Join our Discord</a>
+  </section>
+  
 </main>
 <footer>Stauper is unofficial Fan Content permitted under the <a href="https://company.wizards.com/fancontentpolicy">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. Card data and images from Scryfall.</footer>
 
@@ -219,6 +234,8 @@ const EXPERIENCE = [
 
 const POOL = 'f:standard game:paper';
 const RARITY = 'r:common';
+// Days before a rotation when the "Exclude sets" toggle appears, and when it starts switched on
+const ROTATION_TOGGLE = {show: 90, on: 45};
 
 // The set list comes from whatsinstandard.com. This backup is only used if that fails.
 // Each line: set codes, date they enter (or null), date they leave (or null).
@@ -283,10 +300,12 @@ function fillSetMenu(){
 function showSets(){
   const dates = sets.map(s => s.exit).filter(Boolean);
   nextExit = dates.length ? Math.min(...dates) : null;
-  $('staywrap').hidden = !nextExit;
+  const daysLeft = nextExit ? (nextExit - Date.now()) / (24 * 60 * 60 * 1000) : Infinity;
+  $('staywrap').hidden = daysLeft > ROTATION_TOGGLE.show;
+  $('stay').checked = daysLeft <= ROTATION_TOGGLE.on;
   if (nextExit) $('staytext').textContent = 'Exclude sets rotating out on ' + fmt(nextExit);
   $('setlist').replaceChildren(...sets.map(s =>
-    el('li', {textContent: s.name + (s.exit ? ` (leaves ${fmt(s.exit)})` : '')})));
+          el('li', {textContent: s.name + (s.exit ? ` (leaves ${fmt(s.exit)})` : '')})));
   fillSetMenu();
 }
 
@@ -376,8 +395,9 @@ function cardLink(c){
 }
 
 // ----- Tabs -----
-const TABS = ['search', 'deck', 'rules', 'bans'];
+const TABS = ['search', 'deck', 'rules', 'bans', 'discord'];
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.tab));
+$('banlink').onclick = e => { e.preventDefault(); show('bans'); };
 function show(tab){
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === tab));
   TABS.forEach(id => $(id).hidden = id !== tab);
@@ -614,7 +634,7 @@ function unlimited(c){
 function reason(name, current, any, guess){
   if (current){
     const rarities = [...new Set(current.map(c => c.rarity))];
-    if (rarities.includes('common')) return `${name} is only common in sets rotating out on ${fmt(nextExit)}.`;
+    if (rarities.includes('common')) return `${name} is legal now, but rotates out on ${fmt(nextExit)}. Untick “Exclude sets rotating out” at the top to allow it.`;
     return `${name} is ${rarities.join(' and ')} in Standard, not common.`;
   }
   if (any){
@@ -705,14 +725,14 @@ function searchHash(){
   if ($('q').value.trim()) s.set('q', $('q').value.trim());
   if (picked()) s.set('colors', picked());
   for (const id in MENUS) if ($(id).value !== MENUS[id]) s.set(id, $(id).value);
-  if ($('stay').checked) s.set('stay', '1');
+  if (!$('staywrap').hidden) s.set('stay', $('stay').checked ? '1' : '0');
   return '#search?' + s;
 }
 
 function applySearch(s){
   $('q').value = s.get('q') || '';
   pickColors(s.get('colors') || '');
-  $('stay').checked = s.get('stay') === '1';
+  if (s.has('stay') && !$('staywrap').hidden) $('stay').checked = s.get('stay') === '1';
   fillSetMenu();
   for (const id in MENUS) setSelect(id, s.get(id) ?? MENUS[id]);
 }
@@ -734,6 +754,8 @@ function openLink(){
     show('deck');
     check();
   }
+  if (TABS.includes(location.hash.slice(1))) 
+    show(location.hash.slice(1));
   return false;
 }
 window.addEventListener('hashchange', openLink);
